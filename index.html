@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EWR (Enjoy with Rhythm) - Feel the Beat, Shape the World.</title>
+    
+    <style>
+        /* 全局設置：使用淺色背景和深色文字 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f5; /* 淺灰色背景 */
+            color: #333333; /* 深色文字 */
+            line-height: 1.6;
+        }
+
+        /* 主題顏色變數 (改為亮色系強調色) */
+        :root {
+            --accent-blue: #007bff; /* 活力藍 */
+            --accent-pink: #ff69b4; /* 活力粉/洋紅 */
+            --dark-text: #1a1a1a; /* 主要深色文字 */
+            --light-bg: #ffffff; /* 卡片/導航背景 */
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 導航欄 (Header) */
+        header {
+            background-color: var(--light-bg);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--box-shadow);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-blue); /* 藍色 Logo */
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: var(--dark-text);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-pink); /* Hover 時變為活力粉 */
+        }
+
+        /* 主視覺區 (Hero Section) */
+        #hero {
+            /* 使用淺色背景圖或保持深色圖但調整疊加層 */
+            background: url('https://via.placeholder.com/1500x800/e0e0e0/333333?text=EWR+Rhythm+Game+Promo') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--dark-text); 
+            position: relative;
+        }
+        
+        /* 視覺區的淺色疊加層，讓文字更清晰 */
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.7); /* 白色半透明疊加層 */
+        }
+
+        #hero h1, #hero p, #hero a {
+            position: relative; 
+            z-index: 2;
+        }
+
+        #hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #hero p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            color: var(--dark-text);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-pink);
+            color: #ffffff; /* 保持白色文字，高對比 */
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-blue);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 區塊通用樣式 */
+        section {
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 60px;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--accent-pink);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* 遊戲與商品卡片區塊 */
+        #games {
+            background-color: var(--light-bg);
+        }
+        
+        #merch {
+            background-color: #f0f0f5; /* 淺灰色區隔背景 */
+        }
+
+        .item-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .game-card, .item-card {
+            background-color: var(--light-bg);
+            border: 1px solid #e0e0e0; 
+            width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+        }
+
+        .game-card:hover, .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-blue);
+        }
+
+        .item-card img, .game-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .item-card h3, .game-card h3 {
+            color: var(--accent-pink);
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        
+        .price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--accent-blue);
+            margin: 10px 0;
+        }
+
+        /* 購買按鈕 */
+        .buy-button {
+            display: block;
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            padding: 10px 0;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .buy-button:hover {
+            background-color: var(--accent-pink);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* 關於我們區塊 */
+        #about {
+             background-color: var(--light-bg);
+        }
+        #about p {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* 頁腳 (Footer) */
+        footer {
+            background-color: var(--dark-text);
+            color: #cccccc;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 3px solid var(--accent-pink);
+        }
+
+        footer a {
+            color: #cccccc;
+        }
+        .social-icons a {
+            color: #ffffff;
+            font-size: 24px;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">EWR | Enjoy with Rhythm</div>
+        <nav>
+            <a href="#hero">首頁</a>
+            <a href="#games">遊戲</a>
+            <a href="#merch">週邊商品</a> 
+            <a href="#about">關於我們</a>
+            <a href="#contact">聯繫</a>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1>Feel the Beat, Shape the World.</h1>
+        <p>節奏與創新相遇之處。我們創造最具沉浸感的音樂遊戲體驗。</p>
+        <a href="#games" class="cta-button">探索我們的遊戲</a>
+    </section>
+
+    <section id="games">
+        <h2>精選遊戲</h2>
+        <div class="item-grid"> 
+            
+            <div class="game-card">
+                <img src="https://via.placeholder.com/300x200/cceeff/333333?text=Rhythm+Master+Cover" alt="Rhythm Master">
+                <h3>Rhythm Master</h3>
+                <p>劃時代的 VR 節奏體驗，挑戰你的極限反應！</p>
+                <a href="#" class="buy-button">前往商店頁面</a>
+            </div>
+
+            <div class="game-card">
+                <img src="https://via.placeholder.com/300x200/ccf2ff/333333?text=Beat+Line+Mobile+Cover" alt="Beat Line">
+                <h3>Beat Line Mobile</h3>
+                <p>在手機上感受最酷炫的指尖點擊，隨時隨地享受音樂。</p>
+                <a href="#" class="buy-button">前往商店頁面</a>
+            </div>
+
+            <div class="game-card">
+                <img src="https://via.placeholder.com/300x200/ffd9cc/333333?text=Cyber+Dance+Arcade" alt="Cyber Dance">
+                <h3>Cyber Dance</h3>
+                <p>街機經典回歸，全身心投入未來的霓虹舞池！</p>
+                <a href="#" class="buy-button">前往商店頁面</a>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section id="merch">
+        <h2>週邊商品與專輯</h2>
+        <div class="item-grid">
+            
+            <div class="item-card">
+                <img src="https://via.placeholder.com/300x300/ffddff/333333?text=RM+OST+Vol.1" alt="Rhythm Master OST">
+                <h3>Rhythm Master OST (實體專輯)</h3>
+                <p>遊戲全曲目高音質收藏，內含獨家特典卡。</p>
+                <div class="price">NT$ 999</div>
+                <a href="#" class="buy-button">加入購物車</a>
+            </div>
+
+            <div class="item-card">
+                <img src="https://via.placeholder.com/300x300/ddffdd/333333?text=Limited+Glow+Keychain" alt="限量霓虹鑰匙圈">
+                <h3>限量 Neon Key Chain</h3>
+                <p>主角造型，夜光材質，全球限量發售！</p>
+                <div class="price">NT$ 450</div>
+                <a href="#" class="buy-button">加入購物車</a>
+            </div>
+
+            <div class="item-card">
+                <img src="https://via.placeholder.com/300x300/ffeecc/333333?text=Art+Book+EWR" alt="EWR 藝術設定集">
+                <h3>EWR 藝術設定集</h3>
+                <p>收錄概念設計、角色草稿與未公開美術圖。</p>
+                <div class="price">NT$ 1200</div>
+                <a href="#" class="buy-button">加入購物車</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>關於 EWR</h2>
+        <p>EWR（Enjoy with Rhythm）成立於 20XX 年，由一群對音樂和遊戲充滿熱情的開發者組成。我們的使命是打破傳統遊戲的界限，利用尖端技術（如 VR 和 AR）將玩家帶入一個由節奏主導的全新世界。</p>
+        <p>我們相信，音樂的力量可以連結所有人。EWR 不僅製作遊戲，我們創造體驗。加入我們，一起讓世界脈動起來！</p>
+    </section>
+
+    <section id="contact">
+        <h2>聯繫我們</h2>
+        <p>有合作提案、媒體查詢或遊戲反饋？請隨時聯繫我們！</p>
+        <p>Email: <a href="mailto:contact@ewr-rhythm.com" style="color: var(--accent-blue); font-weight: bold;">contact@ewr-rhythm.com</a></p>
+        <div class="social-icons">
+            <a href="#" target="_blank">Discord</a>
+            <a href="#" target="_blank">X (Twitter)</a>
+            <a href="#" target="_blank">YouTube</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 EWR (Enjoy with Rhythm). All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
